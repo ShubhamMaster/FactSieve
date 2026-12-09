@@ -2,63 +2,82 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="FactSieve: a style-based fake news screening aid with calibrated confidence and an honest 'not sure'.">
 <meta name="theme-color" content="#0f766e">
 <title>FactSieve — fake news screening with calibrated confidence</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f766e'/%3E%3Cpath d='M8 9h16l-6 8v6l-4 2v-8z' fill='white'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f766e'/%3E%3Cpath d='M8 9h16l-6 8v6l-4 2v-8z' fill='white'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+
 <header class="top">
   <div class="wrap bar">
     <a class="brand" href="#analyze" aria-label="FactSieve home">
-      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="7" fill="currentColor"/><path d="M8 9h16l-6 8v6l-4 2v-8z" fill="var(--bg)"/></svg>
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 32 32" width="22" height="22"><path d="M6 7h20l-7.5 10v7l-5 2.5V17z" fill="currentColor"/></svg></span>
       <span>FactSieve</span>
     </a>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button>
     <nav id="nav" aria-label="Main">
-      <a href="#analyze" data-tab="analyze">Analyze</a>
-      <a href="#batch" data-tab="batch">Batch</a>
-      <a href="#evidence" data-tab="evidence">Evidence</a>
-      <a href="#about" data-tab="about">How it works</a>
-      <button id="themeBtn" class="icon" aria-label="Toggle dark mode" title="Toggle dark mode">◐</button>
+      <a href="#analyze" data-tab="analyze"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg><span>Analyze</span></a>
+      <a href="#batch" data-tab="batch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg><span>Batch</span></a>
+      <a href="#evidence" data-tab="evidence"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V10M12 20V4M19 20v-7"/></svg><span>Evidence</span></a>
+      <a href="#about" data-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></svg><span>Guide</span></a>
     </nav>
+    <button id="themeBtn" class="icon" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+    </button>
   </div>
 </header>
 
 <main id="main" class="wrap">
-  <p class="banner" role="note"><strong>A screening aid, not a fact-checker.</strong> FactSieve judges how a text is written and never looks anything up. Treat every verdict — and every “not sure” — as a prompt to verify.</p>
 
   <!-- ANALYZE -->
   <section id="analyze" class="tab" aria-labelledby="h-analyze">
-    <h1 id="h-analyze">Check a headline or an article</h1>
+    <div class="hero">
+      <p class="eyebrow">Fake news screening aid</p>
+      <h1 id="h-analyze">Know when to trust a verdict — <span>and when not to.</span></h1>
+      <p class="sub">FactSieve reads how a text is written, reports a calibrated confidence, and says <b>“not sure”</b> instead of guessing.</p>
+      <ul class="pills"><li>Calibrated probability</li><li>Explains its cues</li><li>Runs on a CPU in ~1 ms</li></ul>
+    </div>
+
     <div class="grid two">
       <form id="form" class="card" novalidate>
-        <label for="text">Text to check</label>
-        <textarea id="text" rows="10" placeholder="Paste a headline, a social post or a news article…" maxlength="20000" required></textarea>
-        <div class="meta"><span id="count">0 characters</span><button type="button" class="link" id="clearBtn">Clear</button></div>
-
-        <label for="thr">Confidence needed for a verdict: <output id="thrOut">80 %</output></label>
-        <input id="thr" type="range" min="50" max="99" value="80" aria-describedby="thrHelp">
-        <p id="thrHelp" class="hint">Higher = more “not sure” answers, but the verdicts that remain are right more often.</p>
-
-        <div class="row">
-          <button class="btn" id="goBtn" type="submit">Analyze</button>
+        <div class="row between"><label for="text">Text to check</label>
           <details class="samples"><summary>Try an example</summary>
-            <button type="button" class="chip" data-sample="0">Wire-style report</button>
-            <button type="button" class="chip" data-sample="1">Sensational claim</button>
-            <button type="button" class="chip" data-sample="2">Too short</button>
+            <div class="menu">
+              <button type="button" class="chip" data-sample="0">Wire-style report</button>
+              <button type="button" class="chip" data-sample="1">Sensational claim</button>
+              <button type="button" class="chip" data-sample="2">Too short</button>
+            </div>
           </details>
         </div>
+        <textarea id="text" rows="9" placeholder="Paste a headline, a social post or a news article…" maxlength="20000" required></textarea>
+        <div class="meta"><span id="count">0 characters</span><button type="button" class="link" id="clearBtn">Clear</button></div>
+
+        <div class="slider">
+          <div class="row between"><label for="thr">Confidence needed for a verdict</label><output id="thrOut" class="badge">80 %</output></div>
+          <input id="thr" type="range" min="50" max="99" value="80" aria-describedby="thrHelp">
+          <div class="ticks"><span>answers more</span><span>says “not sure” more</span></div>
+          <p id="thrHelp" class="hint">A higher threshold gives more “not sure” answers, but the verdicts that remain are right more often.</p>
+        </div>
+
+        <button class="btn block" id="goBtn" type="submit">Analyze text</button>
         <p id="err" class="error" role="alert" hidden></p>
       </form>
 
-      <div class="card result" id="result" aria-live="polite">
-        <div class="empty" id="empty"><p>The verdict appears here.</p><p class="hint">Three outcomes are possible: <b>likely fake</b>, <b>likely real</b> or <b>not sure</b>.</p></div>
+      <aside class="card result" id="result" aria-live="polite" aria-label="Result">
+        <div class="empty" id="empty">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M20 38c4 6 20 6 24 0M23 25h.01M41 25h.01"/></svg>
+          <p><b>Your result appears here</b></p>
+          <p class="hint">Three outcomes: <span class="tag fake">Likely fake</span> <span class="tag real">Likely real</span> <span class="tag not_sure">Not sure</span></p>
+        </div>
+        <div id="skeleton" class="skeleton" hidden><i></i><i></i><i></i></div>
         <div id="out" hidden>
-          <div class="verdict" id="verdict"></div>
+          <div class="verdict-row">
+            <div class="ring" id="ring" role="img" aria-label="Confidence"><div><b id="ringVal">–</b><small>confidence</small></div></div>
+            <div><div class="verdict" id="verdict"></div><p class="explain" id="explain"></p></div>
+          </div>
           <div class="gauge" aria-hidden="true"><div class="meter"><i id="mark"></i></div><div class="ticks"><span>real</span><span>fake</span></div></div>
           <dl class="kv">
             <div><dt>P(fake)</dt><dd id="pfake">–</dd></div>
@@ -66,15 +85,14 @@
             <div><dt>Words scored</dt><dd id="words">–</dd></div>
             <div><dt>Time</dt><dd id="ms">–</dd></div>
           </dl>
-          <p class="explain" id="explain"></p>
           <h2>Strongest cues</h2>
           <div id="cues" class="cues"></div>
           <h2>Removed before scoring</h2>
-          <p class="hint" id="removedHelp">Source marks such as datelines, links and handles are deleted so the model judges the content, not where it came from.</p>
           <div id="removed" class="cues"></div>
-          <div class="row"><button class="btn ghost" id="copyBtn" type="button">Copy result</button><span id="copied" class="hint" hidden>Copied</span></div>
+          <p class="hint">Source marks such as datelines, links and handles are deleted so the model judges the content, not where it came from.</p>
+          <button class="btn ghost" id="copyBtn" type="button">Copy result</button>
         </div>
-      </div>
+      </aside>
     </div>
 
     <div class="card" id="historyCard" hidden>
@@ -82,58 +100,67 @@
       <ul id="history" class="history"></ul>
       <p class="hint">Stored only in this browser.</p>
     </div>
+
+    <p class="banner" role="note"><strong>A screening aid, not a fact-checker.</strong> FactSieve never looks anything up. Treat every verdict — and every “not sure” — as a prompt to verify.</p>
   </section>
 
   <!-- BATCH -->
   <section id="batch" class="tab" aria-labelledby="h-batch" hidden>
-    <h1 id="h-batch">Check many texts at once</h1>
+    <h1 class="page" id="h-batch">Check many texts at once</h1>
     <div class="card">
       <label for="batchText">One text per line (up to 50)</label>
       <textarea id="batchText" rows="8" placeholder="First headline&#10;Second headline&#10;…"></textarea>
+      <p class="hint">Uses the confidence threshold set on the Analyze page.</p>
       <div class="row"><button class="btn" id="batchBtn" type="button">Analyze all</button>
         <button class="btn ghost" id="csvBtn" type="button" hidden>Download CSV</button></div>
       <p id="batchErr" class="error" role="alert" hidden></p>
       <div class="table-wrap" id="batchOut" hidden>
-        <table><thead><tr><th>#</th><th>Text</th><th>Verdict</th><th>P(fake)</th><th>Confidence</th></tr></thead><tbody id="batchBody"></tbody></table>
+        <table><thead><tr><th>#</th><th>Text</th><th>Verdict</th><th class="num">P(fake)</th><th class="num">Confidence</th></tr></thead><tbody id="batchBody"></tbody></table>
       </div>
     </div>
   </section>
 
   <!-- EVIDENCE -->
   <section id="evidence" class="tab" aria-labelledby="h-evidence" hidden>
-    <h1 id="h-evidence">What the research measured</h1>
-    <p class="lead">Fake news detectors often score close to 100 % on the corpus they were trained on. FactSieve was built to measure what happens elsewhere. Numbers below are from the paper’s logistic-regression runs (three seeds, six public corpora).</p>
+    <h1 class="page" id="h-evidence">What the research measured</h1>
+    <p class="lead">Fake news detectors often score close to 100 % on the corpus they were trained on. FactSieve was built to measure what happens elsewhere. Numbers below come from the paper’s logistic-regression runs (three seeds, six public corpora).</p>
     <div class="grid stats" id="statGrid"></div>
-    <div class="card"><h2>Same corpus vs. other corpora</h2><div id="bars" class="bars"></div>
-      <p class="hint">Area under the ROC curve (AUROC), cleaned text. 50 % is guessing.</p></div>
-    <div class="card"><h2>Does saying “not sure” help?</h2><div id="abst" class="bars"></div>
-      <p class="hint">Accuracy when the system answers all documents vs. only the 80 % it is most confident about.</p></div>
+    <div class="grid two even">
+      <div class="card"><h2>Same corpus vs. other corpora</h2><div id="bars" class="bars"></div>
+        <p class="hint">AUROC on cleaned text. 50 % is guessing.</p></div>
+      <div class="card"><h2>Does saying “not sure” help?</h2><div id="abst" class="bars"></div>
+        <p class="hint">Accuracy when answering every document vs. only the 80 % the model is most sure about.</p></div>
+    </div>
     <div class="card"><h2>Findings about the data</h2><ul id="findings" class="list"></ul></div>
     <div class="card"><h2>Corpora used</h2><div class="table-wrap"><table><thead><tr><th>Corpus</th><th>Unit</th><th class="num">Documents</th></tr></thead><tbody id="corpora"></tbody></table></div></div>
-    <p class="hint">DistilBERT and RoBERTa results are pending (they need a GPU run) and are therefore not shown.</p>
+    <p class="hint">DistilBERT and RoBERTa results are pending (they need a GPU run) and are not shown.</p>
   </section>
 
   <!-- ABOUT -->
   <section id="about" class="tab" aria-labelledby="h-about" hidden>
-    <h1 id="h-about">How FactSieve works</h1>
+    <h1 class="page" id="h-about">How FactSieve works</h1>
     <ol class="steps">
-      <li><h2>1. Clean</h2><p>Ten readable rules remove source marks — news-agency datelines, links, @handles, image credits, site signatures — that let a classifier recognise a publisher instead of judging content.</p></li>
-      <li><h2>2. Score</h2><p>A TF-IDF logistic regression trained on five public corpora turns the cleaned text into a score. It is small (a few MB) and answers in well under a millisecond on a CPU.</p></li>
-      <li><h2>3. Calibrate</h2><p>Temperature scaling turns the score into a probability whose stated confidence is meant to match how often it is right.</p></li>
-      <li><h2>4. Abstain</h2><p>If the confidence is below your threshold the answer is <b>not sure</b>. On unfamiliar sources the paper found accuracy is far lower than on familiar ones, so this is the honest default.</p></li>
+      <li><span class="n">1</span><h2>Clean</h2><p>Ten readable rules remove source marks — news-agency datelines, links, @handles, image credits, site signatures — that let a classifier recognise a publisher instead of judging content.</p></li>
+      <li><span class="n">2</span><h2>Score</h2><p>A TF-IDF logistic regression trained on five public corpora turns the cleaned text into a score. It is a few MB and answers in about a millisecond on a CPU.</p></li>
+      <li><span class="n">3</span><h2>Calibrate</h2><p>Temperature scaling turns the score into a probability whose stated confidence is meant to match how often it is right.</p></li>
+      <li><span class="n">4</span><h2>Abstain</h2><p>Below your threshold the answer is <b>not sure</b>. On unfamiliar sources the paper found accuracy far lower than on familiar ones, so this is the honest default.</p></li>
     </ol>
-    <div class="card"><h2>Limits you should know</h2><ul class="list">
-      <li>It judges writing style. A carefully written falsehood or a clumsy truth will be misjudged.</li>
-      <li>Training labels are proxies (source or fact-checker ratings), and the text is English only.</li>
-      <li>Never use it to remove or rank content automatically; a wrong “fake” accuses a real author.</li>
-      <li>Nothing you paste is stored on the server; history lives in your browser.</li>
-    </ul></div>
-    <div class="card"><h2>API</h2><pre><code>curl -X POST /api/analyze -H "Content-Type: application/json" \
+    <div class="grid two even">
+      <div class="card"><h2>Limits you should know</h2><ul class="list">
+        <li>It judges writing style. A carefully written falsehood or a clumsy truth will be misjudged.</li>
+        <li>Training labels are proxies (source or fact-checker ratings); English text only.</li>
+        <li>Never use it to remove or rank content automatically.</li>
+        <li>Nothing you paste is stored on the server; history lives in your browser.</li>
+      </ul></div>
+      <div class="card"><h2>API</h2><pre><code>curl -X POST /api/analyze \
+  -H "Content-Type: application/json" \
   -d '{"text":"…","threshold":0.8}'</code></pre><p class="hint">Interactive documentation: <a href="/docs">/docs</a></p></div>
+    </div>
   </section>
 </main>
 
-<footer class="wrap foot"><p>FactSieve — final-year project. Method and results: the accompanying research paper “FactSieve: Leakage-Aware Fake News Detection with Cross-Corpus Evaluation, Calibrated Confidence and Abstention”.</p></footer>
+<footer class="wrap foot"><p>FactSieve — final-year project. Method and results: the accompanying paper “FactSieve: Leakage-Aware Fake News Detection with Cross-Corpus Evaluation, Calibrated Confidence and Abstention”.</p></footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 <script src="app.js"></script>
 </body>
 </html>

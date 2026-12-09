@@ -17,16 +17,16 @@ $("themeBtn").onclick = () => {
   const t = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = t; localStorage.setItem("factsieve.theme", t);
 };
-$("menuBtn").onclick = () => {
-  const open = $("nav").classList.toggle("open");
-  $("menuBtn").setAttribute("aria-expanded", open);
-};
+let toastT;
+function toast(msg) {
+  const t = $("toast"); t.textContent = msg; t.hidden = false;
+  clearTimeout(toastT); toastT = setTimeout(() => (t.hidden = true), 1800);
+}
 function showTab() {
   const id = (location.hash || "#analyze").slice(1);
   const tab = document.getElementById(id) && document.getElementById(id).classList.contains("tab") ? id : "analyze";
   document.querySelectorAll(".tab").forEach((s) => (s.hidden = s.id !== tab));
   document.querySelectorAll("nav [data-tab]").forEach((a) => a.classList.toggle("on", a.dataset.tab === tab));
-  $("nav").classList.remove("open"); $("menuBtn").setAttribute("aria-expanded", "false");
   if (tab === "evidence") loadStats();
   window.scrollTo({ top: 0 });
 }
@@ -63,17 +63,25 @@ $("form").addEventListener("submit", async (e) => {
   err.hidden = true;
   if (!v) { err.textContent = "Paste some text first."; err.hidden = false; return; }
   $("goBtn").disabled = true; $("goBtn").textContent = "Analyzing…";
+  $("empty").hidden = true; $("out").hidden = true; $("skeleton").hidden = false;
   try {
     const r = await api("/api/analyze", { text: v, threshold: thr.value / 100, model: "lr" });
     render(r); addHistory(v, r);
-  } catch (ex) { err.textContent = ex.message + ". Is the server running?"; err.hidden = false; }
-  finally { $("goBtn").disabled = false; $("goBtn").textContent = "Analyze"; }
+  } catch (ex) {
+    err.textContent = ex.message + ". Is the server running?"; err.hidden = false;
+    $("skeleton").hidden = true; $("empty").hidden = false;
+  }
+  finally { $("goBtn").disabled = false; $("goBtn").textContent = "Analyze text"; }
 });
 
 function render(r) {
   last = r;
-  $("empty").hidden = true; $("out").hidden = false;
+  $("empty").hidden = true; $("skeleton").hidden = true; $("out").hidden = false;
   const v = $("verdict"); v.className = "verdict " + r.verdict; v.textContent = LABEL[r.verdict];
+  const ring = $("ring"); ring.className = "ring " + r.verdict;
+  ring.style.setProperty("--p", r.confidence == null ? 0 : r.confidence * 100);
+  $("ringVal").textContent = r.confidence == null ? "–" : Math.round(r.confidence * 100) + "%";
+  ring.setAttribute("aria-label", "Confidence " + $("ringVal").textContent);
   $("pfake").textContent = pct(r.p_fake); $("conf").textContent = pct(r.confidence);
   $("words").textContent = r.words; $("ms").textContent = r.ms != null ? r.ms + " ms" : "–";
   $("mark").style.left = (r.p_fake == null ? 50 : r.p_fake * 100) + "%";
@@ -90,7 +98,7 @@ function render(r) {
 $("copyBtn").onclick = async () => {
   if (!last) return;
   const s = "FactSieve: " + LABEL[last.verdict] + (last.p_fake != null ? " | P(fake) " + pct(last.p_fake) + " | confidence " + pct(last.confidence) : "") + " (style-based screening aid, not a fact-check)";
-  try { await navigator.clipboard.writeText(s); $("copied").hidden = false; setTimeout(() => ($("copied").hidden = true), 1500); } catch (_) {}
+  try { await navigator.clipboard.writeText(s); toast("Result copied"); } catch (_) { toast("Copy not allowed in this browser"); }
 };
 
 /* ---------- history (browser only) ---------- */
@@ -164,7 +172,7 @@ function bars(el, data) {
   data.forEach(([name, v]) => {
     const row = document.createElement("div"); row.className = "b";
     const n = document.createElement("span"); n.textContent = name;
-    const tr = document.createElement("div"); tr.className = "track"; const f = document.createElement("div"); f.className = "fill" + (v < 65 ? " warn" : ""); f.style.width = v + "%"; tr.append(f);
+    const tr = document.createElement("div"); tr.className = "track"; const f = document.createElement("div"); f.className = "fill" + (v < 65 ? " warn" : ""); f.style.width = "0%"; requestAnimationFrame(() => requestAnimationFrame(() => (f.style.width = v + "%"))); tr.append(f);
     const val = document.createElement("span"); val.className = "v"; val.textContent = v + " %";
     row.append(n, tr, val); el.append(row);
   });
