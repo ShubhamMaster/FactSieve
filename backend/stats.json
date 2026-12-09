@@ -1,0 +1,29 @@
+{
+  "_note": "Every figure is copied from the research paper's measured results (logistic regression, 3 seeds, laptop run of 8 Dec 2026). Encoder (DistilBERT / RoBERTa) values are not available until the Colab run is merged and are therefore not shown.",
+  "corpora": [
+    {"name": "ISOT", "unit": "articles", "docs": 38671},
+    {"name": "WELFake", "unit": "articles (without ISOT)", "docs": 23988},
+    {"name": "FakeNewsNet", "unit": "headlines", "docs": 21143},
+    {"name": "LIAR", "unit": "statements", "docs": 12782},
+    {"name": "COVID-19", "unit": "posts", "docs": 10348},
+    {"name": "AMT + Celebrity", "unit": "articles (test only)", "docs": 973}
+  ],
+  "lr": {
+    "f1_in_corpus": 84.9,
+    "auc_in_corpus": 90.1,
+    "auc_cross_corpus": 57.9,
+    "auc_held_out_corpus": 63.6,
+    "acc_in_corpus": 85.9,
+    "acc_in_corpus_cov80": 89.5,
+    "acc_held_out": 56.1,
+    "acc_held_out_cov80": 57.4,
+    "ece_in_corpus_pct": 2.2,
+    "ece_held_out_pct": 16.4,
+    "latency_ms": 0.4
+  },
+  "findings": [
+    "All but two of the 38,671 unique ISOT articles also occur in WELFake, with identical labels.",
+    "In the WELFake file, label 1 marks fake news - the reverse of its published description.",
+    "Scores of about 99 % on ISOT hold only on ISOT: the same model scores 57.9 % AUROC on the other corpora."
+  ]
+}
