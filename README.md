@@ -35,10 +35,12 @@ training corpus against 57.9 % on other corpora; accuracy with and without abste
 (`backend/stats.json`).
 
 ## Honest limits
-- Only the logistic-regression model is shipped. DistilBERT / RoBERTa need the GPU run on Colab; when that run is
-  merged, copy the folders `distilbert__all__scrub__s0/` or `roberta__all__scrub__s0/` (+ `.calib.json`) into
-  `models/` and install `torch` and `transformers` — the API then accepts `"model": "distilbert"` and the health
-  endpoint lists it. This path is not tested yet.
+- Only the logistic-regression model is served (4 MB, ~0.4 ms on a CPU). The Colab run of DistilBERT and RoBERTa
+  (96 fine-tuning runs, T4 GPU, merged 10 Dec 2026) is reported on the Evidence page: RoBERTa ranks better on other
+  corpora (66.2 % vs 57.9 % AUROC) but needs 502 MB and ~221 ms per document on a CPU thread and is *less* well
+  calibrated out of corpus, so it is not the default. The result archive contains scores, not model weights; to serve
+  an encoder, copy its weights folder `roberta__all__scrub__s0/` (+ `.calib.json`) from the Colab Drive folder into
+  `models/` and install `torch` and `transformers` — the API then accepts `"model": "roberta"`. This path is untested.
 - The trained model is the one saved by the laptop run on the six real corpora (five for training). It judges English
   writing style; labels in the corpora are proxies for veracity.
 - Sample texts on the page are invented illustrations, not corpus documents. A text with a "(Reuters) -" dateline is

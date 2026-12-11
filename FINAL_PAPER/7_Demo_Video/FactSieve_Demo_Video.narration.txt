@@ -1,0 +1,17 @@
+[  1.5s] FactSieve. A leakage-aware fake news screening aid.
+
+[  6.8s] It runs here from source. I type one of the app's own invented sample texts, not a real article.
+
+[ 14.5s] Analyze gives likely fake, with a calibrated probability of about ninety-eight percent.
+
+[ 20.9s] Below are the words that drove the score, and the source marks removed first, so it judges the writing, not the publisher.
+
+[ 29.1s] A wire-style text loses its dateline and reads as likely real.
+
+[ 34.6s] A too-short text gets not sure. The app abstains rather than guess.
+
+[ 41.5s] The batch page scores up to fifty texts at once, with a CSV export.
+
+[ 47.8s] The Evidence page shows why: ninety point one percent AUROC on the training corpus, only fifty seven point nine on other corpora. There is a dark mode too.
+
+[ 59.2s] A style-based screening aid, not a fact-checker. Always verify.

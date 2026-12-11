@@ -123,7 +123,7 @@
   <!-- EVIDENCE -->
   <section id="evidence" class="tab" aria-labelledby="h-evidence" hidden>
     <h1 class="page" id="h-evidence">What the research measured</h1>
-    <p class="lead">Fake news detectors often score close to 100 % on the corpus they were trained on. FactSieve was built to measure what happens elsewhere. Numbers below come from the paper’s logistic-regression runs (three seeds, six public corpora).</p>
+    <p class="lead">Fake news detectors often score close to 100 % on the corpus they were trained on. FactSieve was built to measure what happens elsewhere. Numbers below come from the paper’s runs of four models (three seeds, six public corpora); the bars show the logistic regression that this app uses, the table compares all models.</p>
     <div class="grid stats" id="statGrid"></div>
     <div class="grid two even">
       <div class="card"><h2>Same corpus vs. other corpora</h2><div id="bars" class="bars"></div>
@@ -131,9 +131,12 @@
       <div class="card"><h2>Does saying “not sure” help?</h2><div id="abst" class="bars"></div>
         <p class="hint">Accuracy when answering every document vs. only the 80 % the model is most sure about.</p></div>
     </div>
+    <div class="card"><h2>Compared with pre-trained encoders</h2>
+      <div class="table-wrap"><table><thead><tr><th>Model</th><th class="num">AUROC same</th><th class="num">AUROC other</th><th class="num">AUROC held-out</th><th class="num">ECE other</th><th class="num">Size</th><th class="num">Time / doc</th></tr></thead><tbody id="models"></tbody></table></div>
+      <p class="hint">ECE = calibration error after temperature scaling (lower is better). Time is per document on one CPU thread. The app serves the logistic regression; the encoders were fine-tuned on a Colab T4 GPU and are reported for comparison.</p></div>
     <div class="card"><h2>Findings about the data</h2><ul id="findings" class="list"></ul></div>
     <div class="card"><h2>Corpora used</h2><div class="table-wrap"><table><thead><tr><th>Corpus</th><th>Unit</th><th class="num">Documents</th></tr></thead><tbody id="corpora"></tbody></table></div></div>
-    <p class="hint">DistilBERT and RoBERTa results are pending (they need a GPU run) and are not shown.</p>
+    <p class="hint">Bars: logistic regression. Source of all numbers: the accompanying paper (192 runs).</p>
   </section>
 
   <!-- ABOUT -->

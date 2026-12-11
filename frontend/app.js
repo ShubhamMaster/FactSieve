@@ -152,7 +152,7 @@ $("csvBtn").onclick = () => {
 };
 
 /* ---------- evidence ---------- */
-let loaded = false;
+var loaded = false; // var: showTab() runs earlier and may call loadStats on a direct #evidence link
 async function loadStats() {
   if (loaded) return;
   try {
@@ -163,6 +163,7 @@ async function loadStats() {
     });
     bars($("bars"), [["Same corpus", m.auc_in_corpus], ["Held-out corpus", m.auc_held_out_corpus], ["Other corpora", m.auc_cross_corpus]]);
     bars($("abst"), [["In-corpus, answer all", m.acc_in_corpus], ["In-corpus, best 80 %", m.acc_in_corpus_cov80], ["Held-out, answer all", m.acc_held_out], ["Held-out, best 80 %", m.acc_held_out_cov80]]);
+    $("models").replaceChildren(...(s.models || []).map((x) => { const tr = document.createElement("tr"); [x.name, x.auc_in_corpus + " %", x.auc_cross_corpus + " %", x.auc_held_out_corpus + " %", x.ece_cross_corpus_pct + " %", x.size_mb + " MB", x.latency_ms + " ms"].forEach((v, i) => { const td = document.createElement("td"); td.textContent = v; if (i) td.className = "num"; tr.append(td); }); return tr; }));
     $("findings").replaceChildren(...s.findings.map((f) => { const li = document.createElement("li"); li.textContent = f; return li; }));
     $("corpora").replaceChildren(...s.corpora.map((c) => { const tr = document.createElement("tr"); [c.name, c.unit, c.docs.toLocaleString()].forEach((v, i) => { const td = document.createElement("td"); td.textContent = v; if (i === 2) td.className = "num"; tr.append(td); }); return tr; }));
   } catch (ex) { $("statGrid").textContent = "Could not load results: " + ex.message; }

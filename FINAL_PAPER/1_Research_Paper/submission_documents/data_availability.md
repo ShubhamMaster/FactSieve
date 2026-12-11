@@ -13,6 +13,9 @@ into the camera-ready version if the venue asks for it).
 | COVID-19 Fake News (CONSTRAINT 2021) | github.com/diptamath/covid_fake_news, `data/` (participant copy with test labels) | not licensed by the dataset authors; repository is MIT | Patwa et al. 2021 |
 | FakeNewsAMT + Celebrity | web.eecs.umich.edu/~mihalcea/downloads.html | citation requested | Perez-Rosas et al. 2018 |
 
+The two encoders start from the public Hugging Face checkpoints `distilbert-base-uncased` and `roberta-base`;
+they were fine-tuned on a Google Colab runtime with one Tesla T4 GPU.
+
 We do not redistribute any corpus. The released package contains the code, the list of sources, the identifiers of the
 evaluation documents (hashes, no text), and the model scores from which all tables are computed.
 

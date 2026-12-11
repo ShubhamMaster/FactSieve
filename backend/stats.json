@@ -1,29 +1,128 @@
 {
-  "_note": "Every figure is copied from the research paper's measured results (logistic regression, 3 seeds, laptop run of 8 Dec 2026). Encoder (DistilBERT / RoBERTa) values are not available until the Colab run is merged and are therefore not shown.",
-  "corpora": [
-    {"name": "ISOT", "unit": "articles", "docs": 38671},
-    {"name": "WELFake", "unit": "articles (without ISOT)", "docs": 23988},
-    {"name": "FakeNewsNet", "unit": "headlines", "docs": 21143},
-    {"name": "LIAR", "unit": "statements", "docs": 12782},
-    {"name": "COVID-19", "unit": "posts", "docs": 10348},
-    {"name": "AMT + Celebrity", "unit": "articles (test only)", "docs": 973}
-  ],
-  "lr": {
-    "f1_in_corpus": 84.9,
-    "auc_in_corpus": 90.1,
-    "auc_cross_corpus": 57.9,
-    "auc_held_out_corpus": 63.6,
-    "acc_in_corpus": 85.9,
-    "acc_in_corpus_cov80": 89.5,
-    "acc_held_out": 56.1,
-    "acc_held_out_cov80": 57.4,
-    "ece_in_corpus_pct": 2.2,
-    "ece_held_out_pct": 16.4,
-    "latency_ms": 0.4
+ "_note": "Every figure is copied from the research paper's measured results: logistic regression on a laptop (8 Dec 2026), DistilBERT and RoBERTa on a Colab T4 GPU (9-10 Dec 2026), 3 seeds each. Latency of the encoders is per document on one CPU thread of the cloud machine. The app serves the logistic regression; the encoders are reported for comparison.",
+ "corpora": [
+  {
+   "name": "ISOT",
+   "unit": "articles",
+   "docs": 38671
   },
-  "findings": [
-    "All but two of the 38,671 unique ISOT articles also occur in WELFake, with identical labels.",
-    "In the WELFake file, label 1 marks fake news - the reverse of its published description.",
-    "Scores of about 99 % on ISOT hold only on ISOT: the same model scores 57.9 % AUROC on the other corpora."
-  ]
+  {
+   "name": "WELFake",
+   "unit": "articles (without ISOT)",
+   "docs": 23988
+  },
+  {
+   "name": "FakeNewsNet",
+   "unit": "headlines",
+   "docs": 21143
+  },
+  {
+   "name": "LIAR",
+   "unit": "statements",
+   "docs": 12782
+  },
+  {
+   "name": "COVID-19",
+   "unit": "posts",
+   "docs": 10348
+  },
+  {
+   "name": "AMT + Celebrity",
+   "unit": "articles (test only)",
+   "docs": 973
+  }
+ ],
+ "lr": {
+  "name": "TF-IDF + logistic regression",
+  "auc_in_corpus": 90.1,
+  "auc_cross_corpus": 57.9,
+  "auc_held_out_corpus": 63.6,
+  "auc_external": 69.2,
+  "f1_in_corpus": 84.9,
+  "acc_in_corpus": 85.9,
+  "acc_in_corpus_cov80": 89.5,
+  "acc_held_out": 56.1,
+  "acc_held_out_cov80": 57.3,
+  "acc_external": 63.7,
+  "acc_external_cov50": 72.5,
+  "ece_in_corpus_pct": 2.2,
+  "ece_cross_corpus_pct": 28.7,
+  "ece_held_out_pct": 16.5,
+  "ece_external_pct": 11.1,
+  "latency_ms": 0.4,
+  "size_mb": 4.0,
+  "served_by_app": true
+ },
+ "findings": [
+  "All but two of the 38,671 unique ISOT articles also occur in WELFake, with identical labels.",
+  "In the WELFake file, label 1 marks fake news - the reverse of its published description.",
+  "Scores of about 99 % on ISOT hold only on ISOT: the same model scores 57.9 % AUROC on the other corpora.",
+  "Larger pre-trained encoders narrow the cross-corpus gap (RoBERTa 66.2 % AUROC vs 57.9 % for the linear model) but do not close it, and their confidence is less reliable out of corpus (ECE 33.5 % vs 28.7 %).",
+  "RoBERTa needs 502 MB and about 221 ms per document on one CPU thread, against 4 MB and 0.4 ms for the linear model."
+ ],
+ "models": [
+  {
+   "name": "TF-IDF + logistic regression",
+   "auc_in_corpus": 90.1,
+   "auc_cross_corpus": 57.9,
+   "auc_held_out_corpus": 63.6,
+   "auc_external": 69.2,
+   "f1_in_corpus": 84.9,
+   "acc_in_corpus": 85.9,
+   "acc_in_corpus_cov80": 89.5,
+   "acc_held_out": 56.1,
+   "acc_held_out_cov80": 57.3,
+   "acc_external": 63.7,
+   "acc_external_cov50": 72.5,
+   "ece_in_corpus_pct": 2.2,
+   "ece_cross_corpus_pct": 28.7,
+   "ece_held_out_pct": 16.5,
+   "ece_external_pct": 11.1,
+   "latency_ms": 0.4,
+   "size_mb": 4.0,
+   "served_by_app": true
+  },
+  {
+   "name": "DistilBERT",
+   "auc_in_corpus": 91.0,
+   "auc_cross_corpus": 60.7,
+   "auc_held_out_corpus": 67.1,
+   "auc_external": 68.8,
+   "f1_in_corpus": 86.1,
+   "acc_in_corpus": 87.1,
+   "acc_in_corpus_cov80": 90.0,
+   "acc_held_out": 56.7,
+   "acc_held_out_cov80": 58.5,
+   "acc_external": 61.9,
+   "acc_external_cov50": 70.4,
+   "ece_in_corpus_pct": 1.9,
+   "ece_cross_corpus_pct": 34.5,
+   "ece_held_out_pct": 28.4,
+   "ece_external_pct": 26.2,
+   "latency_ms": 90.8,
+   "size_mb": 269.0,
+   "served_by_app": false
+  },
+  {
+   "name": "RoBERTa",
+   "auc_in_corpus": 91.7,
+   "auc_cross_corpus": 66.2,
+   "auc_held_out_corpus": 71.6,
+   "auc_external": 79.9,
+   "f1_in_corpus": 87.3,
+   "acc_in_corpus": 88.3,
+   "acc_in_corpus_cov80": 90.8,
+   "acc_held_out": 61.8,
+   "acc_held_out_cov80": 63.8,
+   "acc_external": 73.3,
+   "acc_external_cov50": 83.1,
+   "ece_in_corpus_pct": 1.7,
+   "ece_cross_corpus_pct": 33.5,
+   "ece_held_out_pct": 25.5,
+   "ece_external_pct": 20.8,
+   "latency_ms": 221.3,
+   "size_mb": 502.0,
+   "served_by_app": false
+  }
+ ]
 }
