@@ -24,9 +24,9 @@ demonstration application uses the logistic regression by default; the encoders 
 Still open before submission: a mock review, the final overlap (plagiarism) check, and the items below.
 
 ## Fill in by hand
-- **Paper:** the four student names are in the author block (11 Dec 2026, no PRNs); still open: the guide ("Guide Name" placeholder), e-mails, target venue. IJERT uses its
+- **Paper:** the guide (Mr. Pratik Bodke, first author) and the four student names are in the author block (13 Dec 2026, no PRNs); e-mails of three students are given (Nikhil's and the guide's are not known); still open: target venue. IJERT uses its
   own Word template: paste the Word version into it.
-- **Reports and log book:** guide, HoD, Dean (blank lines; student names and PRNs filled 11 Dec 2026); the Member column of the team
+- **Reports and log book:** HoD, Dean (blank lines; student names, PRNs and guide filled); the Member column of the team
   table; the plagiarism table in Annexure B of the Stage-II report; the yellow draft entries of the log book.
 
 ## Civora Nexus / Shubham Dighe
@@ -51,4 +51,4 @@ The earlier contents of this folder (draft PDF, `source/`, notebook copy) were m
 ## Phase-I presentation in the "GroupID-Project Presentation" format (added 11 Dec 2026)
 `5_Project_Presentation/FactSieve_Project_Phase-I_Presentation.pptx` (editable, 15 slides with speaker notes on slides 3-14) and `.pdf`. It follows the university's GroupID template
 (title, outline, abstract, problem and objectives, literature review, methodology, architecture, tools, implementation and screenshots, results, challenges,
-future enhancements, conclusion, references, Q&A). Fill in on slide 1 and the footer: the group ID (`CSE-____`), the presentation date, and any `________` marks (the four names and PRNs and the group ID CSE-A15 are filled since 11 Dec 2026; the guide is still a placeholder). Source and build files: `13_presentation_groupid/`.
+future enhancements, conclusion, references, Q&A). Fill in on slide 1 and the footer: the group ID (`CSE-____`), the presentation date, and any `________` marks (the four names and PRNs and the group ID CSE-A15 are filled; the guide is Mr. Pratik Bodke). Source and build files: `13_presentation_groupid/`.

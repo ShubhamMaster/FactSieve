@@ -11,14 +11,14 @@
 
 | Macro | Currently | Replace with |
 |---|---|---|
-| `\studentA` … `\studentD` | filled (11 Dec 2026): Hrushikesh Shamakant Hire, Anurag Vikas Bhadane, Nikhil Machhindra Bhawar, Tanvi Anil Kharde | change only if a name is corrected |
-| `\prnA` … `\prnD` | filled (11 Dec 2026): 230105131092, 230105131011, 220105131406, 220105131488 | change only if a PRN is corrected |
-| `\guidename` | blank line | the university project guide's title and name |
+| `\studentA` … `\studentD` | filled (four students, 13 Dec 2026): Hrushikesh Shamakant Hire, Anurag Vikas Bhadane, Nikhil Machhindra Bhawar, Tanvi Anil Kharde | change only if a name is corrected |
+| `\prnA` … `\prnD` | filled (\prnD is empty): 230105131092, 230105131011, 220105131488 | change only if a PRN is corrected |
+| `\guidename` | Mr. Pratik Bodke (13 Dec 2026) | the university project guide's title and name |
 | `\hodname` | blank line | Head of Department's name |
 | `\deanname`, `\deantitle` | blank line, "Dean" | Dean/Director name and exact title |
 | `\degree`, `\branch`, `\school` | B.Tech, Computer Science and Engineering, School of Engineering and Technology | as per your programme |
 
-**The four student names and PRNs were entered on 11 Dec 2026 (Sandip University, group CSE-A15); the guide's name is not known, so it stays a blank line.** A team of three: delete the
+**The four student names and PRNs were entered on 11 Dec 2026 (Sandip University, group CSE-A15); the guide is Mr. Pratik Bodke (added 13 Dec 2026).** A team of three: delete the
 `\studentD` lines in `report/parts_src/front.in.tex` and set `\newcommand{\studentD}{}` in `main.tex`. The
 team-structure table (Chapter 6) has a blank "Member" column.
 

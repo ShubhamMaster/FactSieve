@@ -6,7 +6,7 @@ c = {
  "title_pt": 21,
  "subtitle": "Cross-corpus evaluation, calibrated confidence and abstention (\u201cnot sure\u201d)",
  "team": "Hrushikesh Shamakant Hire  PRN: 230105131092\nAnurag Vikas Bhadane  PRN: 230105131011\nNikhil Machhindra Bhawar  PRN: 220105131406\nTanvi Anil Kharde  PRN: 220105131488",
- "guide": "[Guide name and designation to be added], Department of Computer Science and Engineering, Sandip University, Nashik",
+ "guide": "Mr. Pratik Bodke, Department of Computer Science and Engineering, Sandip University, Nashik",
  "domain": "NLP and Machine Learning (text classification)",
  "min_row_twips": 400,
  "coguide": "Not applicable",

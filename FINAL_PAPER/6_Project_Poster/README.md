@@ -23,7 +23,7 @@ Not on the poster (to fit one page at 11 pt): the ISOT/WELFake overlap finding, 
 
 ## To fill in by hand (in the DOCX, then re-export the PDF)
 - Student names and PRNs are filled (11 Dec 2026, box "Student team").
-- Guide name and designation (`[Guide name and designation to be added]`).
+- Guide designation (the guide, Mr. Pratik Bodke, is filled in; add the designation if the department wants it).
 - Signatures of guide and review panel, and the date, in the approval block.
 - Co-guide is set to "Not applicable"; domain is "NLP and Machine Learning (text classification)" - change if the department prefers another label.
 

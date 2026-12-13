@@ -15,7 +15,7 @@
 | **Chapter 9 Results and Performance Evaluation** (new) | Set-up; five experiments (data and leakage audit; in-corpus results on raw and scrubbed text; cross-corpus, held-out and pooled training; calibration and abstention; cost); summary of findings; weaknesses found and what was done; what remains open |
 | **Chapter 10 Deployment and User Manual** (new) | Requirements, preparing Google Drive and the data, running the Colab notebook, resuming, bringing results back, running the linear models on a laptop, the demonstration application, a manual per role, troubleshooting, what has not been run, maintenance |
 | **Chapter 11 Conclusion** (updated) | Conclusion, lessons learned, future scope |
-| **Annexure A** | The research paper (12 pages, as images; all four models, author block lists the four students, guide still "Guide Name") |
+| **Annexure A** | The research paper (12 pages, as images; all four models, author block lists the guide, Mr. Pratik Bodke, and the four students) |
 | **Annexure B** | Plagiarism report: attach the university's similarity report here and fill in the table |
 | **Annexure C** | Points to the project log book (a separate document) |
 
@@ -41,7 +41,7 @@ changes in `tools/_edits/stage2_wording.json`, the Stage-II abstract in `tools/_
 Charts: `03_experiments/code/make_report_figures.py` → `07_figures_tables/report_figs/`.
 
 ## Blanks to fill in
-The same as in Stage I (student names and PRNs are filled since 11 Dec 2026): the guide, HoD and Dean (macros at the top of `report/main.tex`, or type
+The same as in Stage I (student names and PRNs are filled since 11 Dec 2026): the HoD and Dean (macros at the top of `report/main.tex`, or type
 over `____________` in Word) and the Member column of the team table (Chapter 6). In Annexure B, add the plagiarism
 percentages. The Gantt chart (Chapter 6) is the plan; adjust it to what the team really did.
 
