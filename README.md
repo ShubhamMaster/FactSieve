@@ -34,6 +34,10 @@ The *Evidence* page shows only measured values from the paper (logistic regressi
 training corpus against 57.9 % on other corpora; accuracy with and without abstention; corpus sizes
 (`backend/stats.json`).
 
+## Browser extension
+`chrome_extension/` is a Manifest V3 extension (Chrome, Edge, Brave, Opera) that shows a live **Likely fake / Likely real / Not sure** badge on news articles
+using this API. Install: `chrome://extensions` → Developer mode → Load unpacked → `chrome_extension`. See `chrome_extension/README.md`.
+
 ## Honest limits
 - Only the logistic-regression model is served (4 MB, ~0.4 ms on a CPU). The Colab run of DistilBERT and RoBERTa
   (96 fine-tuning runs, T4 GPU, merged 10 Dec 2026) is reported on the Evidence page: RoBERTa ranks better on other
